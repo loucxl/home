@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lou's Minecraft Hub</title>
+  <style>
+    :root{
+      --bg1:#0f1720;
+      --bg2:#1b2a1f;
+      --panel:#1e2d1fdd;
+      --panel2:#243826ee;
+      --text:#eef7e8;
+      --muted:#bfd7b5;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      min-height:100%;
+      font-family:Verdana, Geneva, Tahoma, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(155,229,100,.10), transparent 18%),
+        radial-gradient(circle at 80% 15%, rgba(95,211,188,.10), transparent 16%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+      cursor:none;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.08;
+      background-image:
+        linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.8) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .cursor{
+      width:16px;
+      height:16px;
+      position:fixed;
+      left:0; top:0;
+      pointer-events:none;
+      border:2px solid #fff;
+      background:rgba(155,229,100,.25);
+      box-shadow:0 0 18px rgba(155,229,100,.65);
+      transform:translate(-50%,-50%);
+      z-index:9999;
+      border-radius:2px;
+    }
+    .trail{
+      position:fixed;
+      width:8px; height:8px;
+      border-radius:2px;
+      pointer-events:none;
+      background:rgba(95,211,188,.8);
+      box-shadow:0 0 10px rgba(95,211,188,.8);
+      transform:translate(-50%,-50%);
+      z-index:9998;
+      animation:fade .7s linear forwards;
+    }
+    @keyframes fade{
+      to{opacity:0; transform:translate(-50%,-50%) scale(.2);}
+    }
+    .page{
+      position:relative;
+      max-width:1100px;
+      margin:0 auto;
+      padding:36px 20px 64px;
+    }
+    .hero{
+      text-align:center;
+      padding:28px 20px 14px;
+    }
+    .pixel-badge{
+      display:inline-block;
+      padding:8px 14px;
+      background:#2f4a31;
+      border:3px solid #101810;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,.25), 0 14px 40px rgba(0,0,0,.35);
+      color:#dff9d0;
+      font-weight:700;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(2.2rem, 5vw, 4.6rem);
+      line-height:1;
+      letter-spacing:.04em;
+      text-shadow:4px 4px 0 rgba(0,0,0,.35);
+    }
+    .subtitle{
+      max-width:760px;
+      margin:18px auto 0;
+      color:var(--muted);
+      font-size:1.05rem;
+      line-height:1.6;
+    }
+    .grass-strip{
+      margin:24px auto 10px;
+      width:min(760px, 100%);
+      height:22px;
+      border:3px solid #142114;
+      box-shadow:0 14px 40px rgba(0,0,0,.35);
+      background:
+        linear-gradient(180deg,#6dbb45 0 42%, #4f8f31 42% 100%);
+      position:relative;
+    }
+    .grass-strip::after{
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:-20px;
+      height:20px;
+      background:linear-gradient(180deg,#7a4f2c 0 55%, #5d3b20 55% 100%);
+      border-left:3px solid #142114;
+      border-right:3px solid #142114;
+      border-bottom:3px solid #142114;
+    }
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:24px;
+      margin-top:54px;
+    }
+    .card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      padding:24px;
+      min-height:260px;
+      text-decoration:none;
+      color:inherit;
+      background:linear-gradient(180deg, #1e2d1fdd, #243826ee);
+      border:3px solid #101810;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,.22), 0 14px 40px rgba(0,0,0,.35);
+      transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+      overflow:hidden;
+    }
+    .card:hover{
+      transform:translateY(-6px) scale(1.01);
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,.22), 0 22px 48px rgba(0,0,0,.42);
+      filter:brightness(1.03);
+    }
+    .tag{
+      display:inline-block;
+      width:max-content;
+      padding:7px 10px;
+      background:#314e34;
+      color:#dff9d0;
+      border:2px solid #101810;
+      font-size:.8rem;
+      text-transform:uppercase;
+      font-weight:700;
+      letter-spacing:.08em;
+    }
+    .icon{
+      font-size:2.8rem;
+      line-height:1;
+      filter:drop-shadow(3px 3px 0 rgba(0,0,0,.3));
+    }
+    .card h2{
+      margin:0;
+      font-size:1.7rem;
+      line-height:1.1;
+      text-shadow:2px 2px 0 rgba(0,0,0,.25);
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      flex:1;
+    }
+    .go{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:6px;
+      color:#eaffdc;
+      font-weight:700;
+    }
+    .footer{
+      margin-top:34px;
+      text-align:center;
+      color:#b9cfb0;
+      font-size:.95rem;
+      line-height:1.7;
+    }
+    .float{
+      position:fixed;
+      pointer-events:none;
+      font-size:22px;
+      opacity:.18;
+      animation:bob 6s ease-in-out infinite;
+    }
+    .f1{top:10%;left:6%}
+    .f2{top:22%;right:7%;animation-delay:1s}
+    .f3{bottom:20%;left:10%;animation-delay:2s}
+    .f4{bottom:12%;right:12%;animation-delay:3s}
+    @keyframes bob{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+    @media (max-width:700px){
+      body{cursor:auto}
+      .cursor,.trail{display:none}
+      .cards{margin-top:42px}
+      .card{min-height:220px}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="float f1">⛏️</div>
+  <div class="float f2">💎</div>
+  <div class="float f3">🌲</div>
+  <div class="float f4">🧱</div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="pixel-badge">Lou's Blocky Hub</div>
+      <h1>Pick Your Adventure</h1>
+      <p class="subtitle">
+        A fun little launch page for your Minecraft tools and sites. Jump into the wiki,
+        work out your anvil order, and keep exploring.
+      </p>
+      <div class="grass-strip" aria-hidden="true"></div>
+    </section>
+
+    <section class="cards">
+      <a class="card" href="https://loucxl.github.io/minecraft/" target="_blank" rel="noopener noreferrer">
+        <div class="tag">Knowledge Base</div>
+        <div class="icon">📚</div>
+        <h2>Minecraft Wiki</h2>
+        <p>
+          Browse your Minecraft-style wiki, search entries, and explore all the blocks,
+          mobs, mechanics, and more.
+        </p>
+        <div class="go"><span>Open site</span><span>→</span></div>
+      </a>
+
+      <a class="card" href="https://loucxl.github.io/mc-anvil-calc/" target="_blank" rel="noopener noreferrer">
+        <div class="tag">Tool</div>
+        <div class="icon">⚒️</div>
+        <h2>Anvil Calculator</h2>
+        <p>
+          Plan the cheapest enchantment order, test combinations, and make your gear setup
+          a lot less painful.
+        </p>
+        <div class="go"><span>Open site</span><span>→</span></div>
+      </a>
+    </section>
+
+    <div class="footer">
+      Built for GitHub Pages • Minecraft-inspired • Fun first, useful always.
+    </div>
+  </main>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    let lastTrail = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      if (cursor) {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      }
+      const now = Date.now();
+      if (now - lastTrail > 24) {
+        lastTrail = now;
+        const t = document.createElement('div');
+        t.className = 'trail';
+        t.style.left = e.clientX + 'px';
+        t.style.top = e.clientY + 'px';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 700);
+      }
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        if (cursor) cursor.style.transform = 'translate(-50%,-50%) scale(1.8)';
+      });
+      card.addEventListener('mouseleave', () => {
+        if (cursor) cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>
